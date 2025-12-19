@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Request</title>
+
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+    integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    body {
+      background: url('{% static "image/student.png" %}') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      /* padding-top: 100px; */
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: rgba(0, 0, 0, 0.656) !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+    }
+
+    .navbar-brand h1 {
+      font-size: 1.8rem;
+      color: #f8f9fa;
+      margin: 0;
+    }
+
+    .header {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      /* darker transparent background like the 2nd image */
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 50px;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .header-left h2 {
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .header-right i {
+      font-size: 22px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .header-right i:hover {
+      color: #ff4b2b;
+      /* adds a little hover effect */
+    }
+
+
+    h1 {
+      padding-top: 100px;
+      text-align: center;
+      color: #fff;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.6);
+      margin-bottom: 25px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 25px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(23, 20, 20, 0.3);
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    table {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #007bff;
+      color: white;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    td {
+      vertical-align: middle !important;
+    }
+
+    .btn i {
+      font-size: 16px;
+    }
+
+    .btn-warning {
+      display: block;
+      width: 100%;
+      margin-top: 20px;
+      font-weight: 500;
+      text-align: center;
+      color: white;
+      text-decoration: none;
+    }
+
+    .btn-warning:hover {
+      background-color: #e0a800;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Updated Navbar -->
+  <!-- <nav class="navbar navbar-expand-lg navbar-dark bg-transparent fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <h1>Scholara College</h1>
+      </a>
+      <div class="ms-auto">
+        <a href="/hm" class="btn text-white"><i class="bi bi-house fs-4"></i></a>
+      </div>
+    </div>
+  </nav> -->
+
+  <div class="header">
+    <div class="header-left">
+      <h2>Scholara College</h2>
+    </div>
+    <div class="header-right">
+      <i class="fa fa-home"></i>
+    </div>
+  </div>
+
+
+  <h1><i class="bi bi-people-fill"></i> Student Request</h1>
+
+  <div class="container">
+    <table class="table table-bordered table-hover">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Age</th>
+          <th>Email</th>
+          <th>Phone Number</th>
+          <th>Department</th>
+          <th>Approve</th>
+          <th>Reject</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in data %}
+        <tr>
+          <td>{{ i.stud_id.first_name }}</td>
+          <td>{{ i.stud_id.last_name }}</td>
+          <td>{{ i.age }}</td>
+          <td>{{ i.stud_id.email }}</td>
+          <td>{{ i.phone }}</td>
+          <td>{{ i.department_id.department_name }}</td>
+          <td>
+            <a href="/stud_approve/{{ i.id }}" class="btn">
+              <i class="fa fa-check" style="color: green;"></i>
+            </a>
+          </td>
+          <td>
+            <a href="/stud_del/{{ i.id }}" class="btn" onclick="return confirm('Are you sure you want to delete?')">
+              <i class="fa fa-times" style="color: red;"></i>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8">No student requests available</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Back Button -->
+    <a href="/addmin/" class="btn btn-warning">
+      <i class="bi bi-arrow-left-circle"></i> Back
+    </a>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
